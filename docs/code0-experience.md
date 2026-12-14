@@ -10,7 +10,6 @@ Five Code0 activities are recorded below, meeting the assessment's requirement o
 | Debugging and refactoring | `frontend/src/hooks/useResource.js`, `frontend/src/pages/Issues.jsx`, `frontend/src/pages/Workspace.jsx` | Verify fetching and status refresh             | Trace search changes and Kanban moves. Look for stale response or pagination bugs and explain a focused fix.           | Filter changes reset pagination and a successful move refreshes columns               | Change filters rapidly and move an issue, then reload and verify the persisted status      |
 | Test development          | `backend/tests/api.test.js`, `frontend/tests/app.test.jsx`                                               | Review test isolation and assertions           | Find an important missing regression case. Propose a test and explain how to reproduce its expected behavior manually. | Tests demonstrate authorization and persisted behavior using controlled fixtures      | Run the affected test, then run the full suite and record outputs                          |
 
-
 ## Evidence 1 — MongoDB schemas and indexes
 
 **Files to review:** `backend/src/models/index.js`
@@ -22,6 +21,8 @@ Five Code0 activities are recorded below, meeting the assessment's requirement o
 **Independent verification:** After the Code0 session, Codex checked the model declarations and startup initialization against the source, then ran `npm.cmd test --workspace backend` with an isolated MongoDB replica set. All 14 tests passed, including rejection of case-insensitive duplicate emails, retrieval of a created issue, and rejection of invalid assignees.
 
 **Final outcome:** The review confirmed the existing schema behavior. No application code changed.
+
+![Code0 chat reviewing MongoDB schemas, references, and indexes](screenshots/code0/01-schema-and-indexes.png)
 
 ## Evidence 2 — Issue API and assignment permissions
 
@@ -35,6 +36,8 @@ Five Code0 activities are recorded below, meeting the assessment's requirement o
 
 **Final outcome:** The review confirmed the existing assignment permissions and activity logging. No application code changed.
 
+![Code0 chat tracing ticket creation and manager assignment permissions](screenshots/code0/02-issue-assignment.png)
+
 ## Evidence 3 — Validation and error handling
 
 **Files to review:** `backend/src/validators/index.js` and `backend/src/middleware/http.js`
@@ -46,6 +49,8 @@ Five Code0 activities are recorded below, meeting the assessment's requirement o
 **Independent verification:** Codex exercised the validator middleware and frontend formatter directly. Each invalid input produced HTTP 400 with details under its expected field, respectively `id`, `status`, and `dueDate`. The February 30 input produced two date details, and the formatter displayed both.
 
 **Final outcome:** The duplicate due-date feedback was fixed after the review. The validator now uses Zod's calendar-date check once, and the API test verifies that February 30 returns exactly one `dueDate` detail.
+
+![Code0 chat tracing validation and the HTTP 400 response format](screenshots/code0/03-validation-and-errors.png)
 
 ## Evidence 4 — Kanban refresh and persistence
 
@@ -59,6 +64,8 @@ Five Code0 activities are recorded below, meeting the assessment's requirement o
 
 **Final outcome:** The browser check confirmed refresh, persistence, and activity logging. No application code changed.
 
+![Code0 chat explaining Kanban status changes, refresh, and error handling](screenshots/code0/04-kanban-refresh.png)
+
 ## Evidence 5 — Automated regression tests
 
 **Files to review:** `backend/tests/api.test.js` and `frontend/tests/app.test.jsx`
@@ -70,3 +77,5 @@ Five Code0 activities are recorded below, meeting the assessment's requirement o
 **Independent verification:** Codex reviewed the full API test file and found the proposed scenario in the existing manager assignment integration test. The targeted test passed against an isolated MongoDB replica set and confirmed that the ownership check returns HTTP 403 even when the assignee is a direct report.
 
 **Final outcome:** The review confirmed existing coverage. The proposed test would duplicate that coverage, so no test or application code changed.
+
+![Code0 chat proposing a regression test for ticket ownership restrictions](screenshots/code0/05-regression-coverage.png)
