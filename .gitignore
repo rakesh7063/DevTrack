@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build output and tool caches
+dist/
+.vite/
+.eslintcache
+.prettier-cache
+*.tsbuildinfo
+
+# Test output
+coverage/
+.nyc_output/
+
+# Logs and runtime reports
+*.log
+npm-debug.log*
+report.*.json
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# DevTrack local downloads and caches
+/.devtrack-npm-cache/
+/.devtrack-mongo/
+
+# Machine-local configuration
+/.idea/
+/.vscode/
+/.aws/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
