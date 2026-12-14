@@ -137,10 +137,13 @@ describe("issue workflow", () => {
     expect(response.body.data.key).toBe(issue.key);
   });
   it("validates body, search query and path values", async () => {
-    await developer
+    const invalidDueDate = await developer
       .post("/api/v1/issues")
       .send({ ...issueData, dueDate: "2026-02-30" })
       .expect(400);
+    expect(invalidDueDate.body.error.details).toEqual([
+      { path: "dueDate", message: expect.any(String) },
+    ]);
     await developer.get("/api/v1/issues?limit=101").expect(400);
     await developer.get("/api/v1/issues/not-an-id").expect(400);
     await developer.get("/api/v1/issues?status[$ne]=Open").expect(400);

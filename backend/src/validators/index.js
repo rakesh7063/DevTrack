@@ -25,15 +25,7 @@ export const memberAccess = z.strictObject({
   role: z.enum(roles),
   manager: id.nullable(),
 });
-const dueDate = z.iso
-  .date()
-  .refine((value) => {
-    const date = new Date(value);
-    return (
-      !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
-    );
-  }, "Invalid calendar date")
-  .nullable();
+const dueDate = z.iso.date().nullable();
 export const issue = z.strictObject({
   title: z.string().trim().min(3).max(160),
   description: z.string().trim().min(1).max(10000),
